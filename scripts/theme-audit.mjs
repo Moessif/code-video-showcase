@@ -30,9 +30,7 @@ for (const theme of themes) {
     console.log(`  [${mark}] ${row.label.padEnd(18, ' ')} ${row.pair.padEnd(22, ' ')} ${String(row.ratio).padStart(6)} : 1   (min ${row.min})`);
   }
   // HUD 胶囊：rgba 叠在底上取近似实色再算
-  const capsule = theme.colors[theme.mode === 'dark' ? 'bg' : 'bg'];
-  const numRatio = contrastRatio(theme.hud.capsuleNumber, theme.colors[theme.mode === 'dark' ? 'bg' : 'bg']);
-  const textRatio = contrastRatio(theme.hud.capsuleText, theme.hud.capsuleNumber === theme.colors.accent ? theme.colors.cardDark : theme.colors.cardDark);
+  const capsule = theme.colors[theme.mode === 'dark' ? 'bg' : 'paper'];
   const numVsCapsule = contrastRatio(theme.hud.capsuleNumber, mixHex(theme.hud.capsuleBg, capsule, 0.72));
   const textVsCapsule = contrastRatio(theme.hud.capsuleText, mixHex(theme.hud.capsuleBg, capsule, 0.72));
   const numPass = numVsCapsule >= 3;
